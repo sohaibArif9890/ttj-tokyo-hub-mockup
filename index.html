@@ -126,6 +126,32 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.0125em;font-s
 .place span{position:absolute;left:16px;bottom:12px;right:12px;color:#fff;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .place::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(1,0,50,.45))}
 .place span{z-index:1}
+/* plan-your-trip planner (copied from the live location page) */
+.ptrip{background:#010033;color:#fdfdff;scroll-margin-top:72px}
+.ptrip .in{max-width:1280px;margin:0 auto;padding:56px 16px}
+@media(min-width:640px){.ptrip .in{padding:64px 24px}}@media(min-width:1024px){.ptrip .in{padding:80px 40px}}
+.ptrip .hd{max-width:768px;margin:0 auto;text-align:center}
+.ptrip h2{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.025em;font-stretch:100%;color:#fdfdff}
+@media(min-width:640px){.ptrip h2{font-size:36px;line-height:40px}}
+.ptrip .hd p{max-width:672px;margin:12px auto 0;font-size:14px;line-height:24px;color:rgba(253,253,255,.7)}
+@media(min-width:640px){.ptrip .hd p{font-size:16px}}
+.pw{position:relative;margin:32px auto 0;width:calc(100% - 1rem);max-width:790px;background:#fff;border-radius:16px;padding:12px;color:#010033;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(28,40,64,.03),0 2px 4px rgba(28,40,64,.03),0 4px 8px rgba(28,40,64,.03),0 8px 16px rgba(28,40,64,.03)}
+@media(min-width:640px){.pw{width:100%;padding:15px}}
+.pw .ta{position:relative}
+.pw .ghost{position:absolute;left:4px;right:4px;top:4px;pointer-events:none;font-size:14px;line-height:20px;color:rgba(94,94,113,.8)}
+.pw .ghost i{font-style:normal;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.pw textarea{position:relative;z-index:1;display:block;width:100%;min-height:60px;resize:none;border:0;background:transparent;padding:4px;font:14px/20px "Mona Sans",system-ui,sans-serif;color:#010033;outline:none}
+@media(min-width:640px){.pw .ghost,.pw textarea{font-size:15px;line-height:24px}.pw textarea{min-height:72px}}
+.pw .ctl{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-template-areas:"d t" "p k" "s s"}
+@media(min-width:640px){.pw .ctl{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center}}
+.pw .pc{display:inline-flex;align-items:center;gap:8px;justify-content:flex-start;height:38px;padding:10px 12px;border:1px solid #8e8e9d;border-radius:999px;background:#fff;color:#010033;font:400 12px "Mona Sans",system-ui,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:pointer;white-space:nowrap;width:100%}
+@media(min-width:640px){.pw .pc{width:auto}}
+.pw .pc:hover{background:rgba(243,244,248,.7)}
+.pw .pc svg{width:16px;height:16px;flex-shrink:0;color:#5e5e71}
+.pw .pc.k{height:34px;padding:8px 11px}
+.pw .go{grid-area:s;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:8px 16px;border:0;border-radius:999px;background:linear-gradient(90deg,#c22c2a,#c21a7a);color:#fff;font:500 14px "Mona Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 24px 24px -16px rgba(224,10,24,.32),0 4px 12px -3px rgba(224,10,24,.2),inset 0 -1px 1px rgba(0,0,0,.12),inset 0 1px 3px rgba(255,255,255,.4)}
+@media(min-width:640px){.pw .go{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.pw .ghost i{animation:none}}
 /* hotels (matches live "Recommended hotels" board) */
 .hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
 @media(max-width:899px){.hgrid{grid-template-columns:1fr}}
@@ -257,7 +283,7 @@ pre.ld{background:#f6f6f9;border-radius:8px;padding:10px;font-size:11px;white-sp
   <h1 data-seo="H1 · PRIMARY: tokyo tours + SECONDARY: tokyo tour packages"><span class="kw p">Tokyo Tours</span> &amp; <span class="kw s">Packages</span></h1>
   <div class="upd">Last updated Dec 12, 2026</div>
   <p class="lead" data-seo="Intro · city overview, 'Tokyo' in the first word, no sales copy">Tokyo is Japan's capital and the largest metropolitan area in the world, a city of distinct neighborhoods spread around Tokyo Bay. It works less like one city than dozens of small ones stitched together by trains: the neon and crowds of Shibuya and Shinjuku, the temple lanes and old shopfronts of Asakusa, the forest around Meiji Shrine. Most Japan trips begin here.</p>
-  <div class="btns"><a class="btn pri" href="https://www.triptojapan.com/locations/tokyo#plan-your-trip">Plan a trip to Tokyo →</a><a class="btn out" href="#tours">Browse tours</a></div>
+  <div class="btns"><a class="btn pri" href="#plan-your-trip">Plan a trip to Tokyo →</a><a class="btn out" href="#tours">Browse tours</a></div>
  </div>
  <div class="collage" aria-hidden="true">
   <div class="pol"><img src="img/hero0.webp" alt=""></div><div class="pol"><img src="img/hero2.webp" alt=""></div><div class="pol"><img src="img/hero1.webp" alt=""></div>
@@ -367,7 +393,20 @@ pre.ld{background:#f6f6f9;border-radius:8px;padding:10px;font-size:11px;white-sp
 <div class="hb"><h3>Park Hyatt Tokyo</h3><div class="score"><b>9.6</b><div><strong>Exceptional</strong><span>942 reviews</span></div></div><div class="stars" aria-label="5-star hotel">★★★★★</div><div class="who">“The actual hotel where Bill Murray and Scarlett Johansson&#x27;s characters meet in Lost in Translation.” · Thelma Heimisdottir</div></div></a></div></div>
 </div></section>
 
-<section class="s alt" id="blog" data-seo="§7 GUIDES & BLOGS · discovery posts that link UP to this hub"><div class="wrap">
+<section class="ptrip" id="plan-your-trip" data-seo="§7 PLAN YOUR TRIP · live trip-planner widget (hero 'Plan a trip to Tokyo' button links here)"><div class="in">
+ <div class="hd"><h2>Plan your trip to Tokyo</h2><p>Tell us your dates and who’s travelling. We’ll build a costed, day-by-day Japan itinerary you can customise.</p></div>
+ <form class="pw" action="https://www.triptojapan.com/" method="get" onsubmit="return true">
+  <div class="ta"><span class="ghost" id="ghost" aria-hidden="true"></span><textarea id="tripq" rows="2" aria-label="Describe your perfect trip to Japan"></textarea></div>
+  <div class="ctl">
+   <button type="button" class="pc" style="grid-area:d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Tokyo</span></button>
+   <button type="button" class="pc" style="grid-area:t" aria-label="Date picker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Feb 7 – 11</span></button>
+   <button type="button" class="pc" style="grid-area:p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.3c2 .6 3.5 2.6 3.5 5.2"/></svg><span>1 room, 2 guests</span></button>
+   <button type="button" class="pc k" style="grid-area:k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5V6M3 14h18v4.5M21 14v-2.5a3 3 0 0 0-3-3h-7V14"/><circle cx="7" cy="10.5" r="1.8"/></svg><span>Hotels</span></button>
+   <button type="submit" class="go">Create Trip</button>
+  </div>
+ </form>
+</div></section>
+<section class="s alt" id="blog" data-seo="§8 GUIDES & BLOGS · discovery posts that link UP to this hub"><div class="wrap">
  <div class="sh"><div><h2>More About Tokyo from Our Blog</h2><p class="sub">Guides and local advice from our Japan team.</p></div><a class="link" href="https://www.triptojapan.com/blog">Read blog →</a></div>
  <div class="bgrid"><a class="bcard" href="https://www.triptojapan.com/blog/where-to-stay-in-tokyo"><img src="img/blog0.webp" alt="Where to Stay in Tokyo: Best Neighborhoods for Every Traveler 2026" loading="lazy">
 <div class="bmeta"><span>2026-04-12</span><i></i></div><h3>Where to Stay in Tokyo: Best Neighborhoods for Every Traveler 2026</h3></a><a class="bcard" href="https://www.triptojapan.com/blog/5-must-book-tokyo-food-tours-for-culinary-adventurers"><img src="img/blog1.webp" alt="5 Must-Book Tokyo Food Tours for Culinary Adventurers" loading="lazy">
@@ -378,7 +417,7 @@ pre.ld{background:#f6f6f9;border-radius:8px;padding:10px;font-size:11px;white-sp
 <div class="bmeta"><span>2026-12-08</span><i></i></div><h3>Tokyo in December: Illuminations, Events and What to Book</h3></a></div>
 </div></section>
 
-<section class="s" id="faq" data-seo="§8 FAQ · FAQPage markup (valid, no rich result for travel sites)"><div class="wrap faq">
+<section class="s" id="faq" data-seo="§9 FAQ · FAQPage markup (valid, no rich result for travel sites)"><div class="wrap faq">
  <h2 data-seo="H2 · plain label; long-tail terms live in the questions (FAQPage)">Frequently asked questions</h2>
  <details open><summary>What are the best tours to take in Tokyo?</summary><p>Trip To Japan lists 276 bookable Tokyo tours with an average TripAdvisor rating of 4.8 across 78,227 reviews. The most-reviewed are Tokyo Skytree tickets (from ¥1,800, 8,637 reviews), teamLab Planets entry (from ¥3,800, 5,880 reviews), the Tokyo Bay street kart experience (4.9, from ¥15,500) and the Asakusa sushi-making class (5.0, from ¥13,000). For food, the Shinjuku izakaya tour is rated 5.0 from 3,490 reviews.</p></details><details><summary>Is a food tour worth it in Tokyo?</summary><p>For a first night in Tokyo, a guided food tour removes the hardest parts: finding counter-only izakaya, reading menus and knowing what to order. Trip To Japan has 66 Tokyo food tours. The Shinjuku Izakaya Food Tour covers 4 stops and 14+ tastings in 3.5 hours from ¥14,500 per person and is rated 5.0 from 3,490 TripAdvisor reviews; the Tsukiji street-food walk is rated 5.0 from 1,564 reviews.</p></details><details><summary>How much do tours in Tokyo cost?</summary><p>Tokyo tours on Trip To Japan start at ¥600 (museum admission). 36 Tokyo experiences cost under ¥5,000, such as the Imperial Palace Shogun walking tour from ¥2,000 and the Asakusa matcha class from ¥3,500; guided food tours typically run ¥13,000–¥16,000 per person.</p></details><details><summary>How can I get around Tokyo?</summary><p>Tokyo&#x27;s public transportation system is one of the most efficient in the world. The city&#x27;s metro and JR lines cover most tourist destinations, and prepaid cards like Suica and Pasmo can be used across different lines. Taxis are reliable but can be expensive for longer distances. Renting a bicycle is an excellent way to explore local neighborhoods, but be aware that Tokyo&#x27;s streets can be busy.</p></details><details><summary>Where can I find the best shopping in Tokyo?</summary><p>Tokyo offers a diverse shopping scene. Ginza is known for its luxury boutiques and upscale department stores. Akihabara is the place for electronics and anime merchandise. Takeshita Street in Harajuku is famous for its quirky fashion stores, while Ameya-Yokocho Market offers street food, clothes, and souvenirs at bargain prices. Omotesando, often referred to as Tokyo&#x27;s Champs-Elysees, is lined with architectural marvels housing flagship stores of international fashion brands.</p></details><details><summary>What food should I try in Tokyo?</summary><p>Tokyo is a gastronomic delight with more Michelin-starred restaurants than any other city in the world. Savour sushi at one of the city&#x27;s many sushi bars, slurp ramen at local noodle shops, or enjoy tempura, yakitori, and okonomiyaki at izakayas (Japanese pubs). For dessert, try traditional sweets like mochi and matcha-flavored treats.</p></details><details><summary>What are the best day trips from Tokyo?</summary><p>Nikko, a UNESCO World Heritage site, is just two hours from Tokyo and offers a wealth of ornate shrines and stunning natural beauty. Hakone, famous for its hot springs and views of Mt. Fuji, is another excellent day trip. Yokohama, Japan&#x27;s second-largest city, is only a 30-minute train ride from Tokyo and boasts attractions like the Sankeien Garden and the Cup Noodles Museum.</p></details><details><summary>What are some lesser-known attractions in Tokyo?</summary><p>The Nezu Shrine, often overlooked by tourists, is one of Tokyo&#x27;s oldest and most beautiful shrines. The Yanaka district offers a glimpse into Tokyo&#x27;s past with its narrow alleys, traditional shops, and old cemeteries. The Edo-Tokyo Open Air Architectural Museum showcases historic buildings from different periods in Tokyo&#x27;s history.</p></details><details><summary>What are the best neighbourhoods to stay in Tokyo?</summary><p>Shinjuku is a vibrant area known for its nightlife, shopping, and the beautiful Shinjuku Gyoen National Garden. Shibuya is popular among young travelers with its trendy fashion stores and iconic Shibuya Crossing. Asakusa retains a sense of old Tokyo with its traditional architecture and historic sites, while Ginza is Tokyo&#x27;s luxury district, featuring high-end boutiques, art galleries, and gourmet restaurants.</p></details>
 </div></section>
@@ -405,8 +444,8 @@ pre.ld{background:#f6f6f9;border-radius:8px;padding:10px;font-size:11px;white-sp
  <strong style="font-size:16px">SEO layer · Tokyo commercial-first hub</strong>
  <p class="note">Design mockup only. Nothing on triptojapan.com or in DatoCMS was changed. All tours, prices, ratings, trips, places, itineraries, posts and FAQs are real records from DatoCMS and the live site (Dec 12, 2026).</p>
  <h5>Search result preview</h5>
- <div class="serp"><div class="u">www.triptojapan.com › locations › tokyo</div><div class="t">Tokyo Tours &amp; Packages | Trip To Japan</div><div class="m">Guided tours, hosted trips and things to do in Tokyo, from food walks and temple visits to private days out with local guides.</div></div>
- <p class="note">Title 38/60 · meta 126/155 · canonical = https://www.triptojapan.com/locations/tokyo (self). No /locations/tokyo/tours page exists or is planned.</p>
+ <div class="serp"><div class="u">www.triptojapan.com › locations › tokyo</div><div class="t">Tokyo Tours &amp; Packages 2027 | Trip To Japan</div><div class="m">Guided tours, hosted trips and things to do in Tokyo, from food walks and temple visits to private days out with local guides.</div></div>
+ <p class="note">Title 43/60 · meta 126/155 · canonical = https://www.triptojapan.com/locations/tokyo (self). No /locations/tokyo/tours page exists or is planned.</p>
  <h5>Keyword placement</h5>
  <div class="legend"><span class="p">PRIMARY</span><span class="s">SECONDARY</span><span class="l">LONG-TAIL</span><span class="d">DISCOVERY</span></div>
  <table class="kmap">
@@ -527,6 +566,11 @@ document.addEventListener('keydown',e=>{if(e.key==='s'&&!e.target.closest('input
 let init=location.hash==='#seo';try{init=init||localStorage.getItem('ttjseo')==='1'}catch(e){}setSeo(init);
 window.addEventListener('hashchange',()=>setSeo(location.hash==='#seo'));
 $('#outline').innerHTML=$$('main h1,main h2,main h3').filter(h=>!h.closest('.tcard,.pcard,.icard,.bcard,.hfeat,.hcard')).map(h=>{const t=h.tagName.toLowerCase();return '<div class="'+t+'"><b>'+t.toUpperCase()+'</b>'+h.textContent.replace(/[<>&]/g,'').trim()+'</div>'}).join('')+'<div class="h3"><b>H3</b>Filter chips: Tokyo food tours · Private Tokyo tours · Tokyo walking tours</div><div class="h3"><b>H3</b>Card titles: '+$$('.tcard').length+' tours, '+$$('.pcard').length+' trips, '+$$('.icard').length+' itineraries, '+$$('.hfeat,.hcard').length+' hotels, '+$$('.bcard').length+' posts</div>';
+const gh=$('#ghost'),tq=$('#tripq'),PH=["Build a first-time Tokyo itinerary with the essential sights","Plan a week in Tokyo around local food and neighbourhoods","Plan a relaxed Tokyo trip with culture and day trips"];
+if(gh){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let pi=0,ci=0,del=false;const draw=s=>{gh.innerHTML=s.replace(/[<>&]/g,'')+'<i>|</i>'};
+ const tick=()=>{if(tq.value){gh.textContent='';return setTimeout(tick,400)}const s=PH[pi];if(rm){draw(s);return}
+  if(!del){ci++;draw(s.slice(0,ci));if(ci>=s.length){del=true;return setTimeout(tick,1800)}return setTimeout(tick,45)}
+  ci--;draw(s.slice(0,ci));if(ci<=0){del=false;pi=(pi+1)%PH.length;return setTimeout(tick,300)}setTimeout(tick,20)};tick();}
 const grid=$('#tgrid'),note=$('#fnote');
 
 $$('.chip').forEach(c=>c.addEventListener('click',()=>{$$('.chip').forEach(x=>x.classList.toggle('on',x===c));const k=c.dataset.k;let n=0;$$('.tcard').forEach(t=>{const ok=k==='all'||t.dataset.types.split(' ').includes(k);t.classList.toggle('hid',!ok);if(ok)n++});grid.classList.toggle('showall',k!=='all');note.textContent=k==='all'?'':'Mockup shows the '+n+' most-reviewed of the '+c.querySelector('span').textContent+' '+c.firstChild.textContent.trim().toLowerCase()+'; the live section would list them all.'}));
